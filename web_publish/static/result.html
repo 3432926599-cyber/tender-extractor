@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标书信息提取 · 解析结果</title>
+<link rel="stylesheet" href="marvis-design-system.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="page-result">
+<div class="result-stage">
+
+  <header class="result-topbar reveal reveal--d1">
+    <div class="topbar-left">
+      <button id="backBtn" class="mvs-btn mvs-btn--text mvs-btn--sm" type="button">重新上传</button>
+      <span class="topbar-divider"></span>
+      <span id="fileName" class="file-name">—</span>
+      <span id="fieldCount" class="field-count"></span>
+    </div>
+    <div class="topbar-actions">
+      <button id="downloadAnnoBtn" class="mvs-btn mvs-btn--default mvs-btn--sm" type="button" hidden>下载批注版标书</button>
+      <button id="copyBtn" class="mvs-btn mvs-btn--primary mvs-btn--sm" type="button">复制邮件正文</button>
+    </div>
+  </header>
+
+  <div id="modeBanner" class="mode-banner" hidden></div>
+
+  <div class="result-grid">
+    <section class="mail-panel reveal reveal--d2" aria-label="邮件正文">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">邮件正文</div>
+          <div class="panel-desc">可直接编辑 · 点击蓝色字段查看来源</div>
+        </div>
+        <span class="panel-flag">自动抽取</span>
+      </div>
+
+      <div id="mailBody" class="mail-body" contenteditable="true" spellcheck="false" aria-label="可编辑的邮件正文"></div>
+
+      <div class="evaluation" id="evaluation" hidden>
+        <div class="eval-head">
+          <div class="panel-title">客观评分项确认</div>
+          <div class="panel-desc">三态勾选，分值自动汇总进正文</div>
+        </div>
+        <div id="evalRows" class="eval-rows"></div>
+        <div class="eval-summary">
+          <span>预计扣分风险</span>
+          <strong id="evalScore">0</strong><span> 分</span>
+        </div>
+      </div>
+    </section>
+
+    <aside class="source-panel reveal reveal--d3" aria-label="来源定位">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">来源定位</div>
+          <div class="panel-desc">点击卡片定位到正文</div>
+        </div>
+        <span class="panel-flag" id="srcCount">0 条</span>
+      </div>
+      <div id="sourceList" class="source-list"></div>
+    </aside>
+  </div>
+
+</div>
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

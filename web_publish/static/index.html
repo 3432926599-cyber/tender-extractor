@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标书信息提取 · 上传</title>
+<link rel="stylesheet" href="marvis-design-system.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="page-upload">
+<main class="upload-stage">
+  <div class="upload-brand reveal reveal--d1">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <path d="M14 2v6h6"></path>
+        <path d="M8 13h8M8 17h5"></path>
+      </svg>
+    </span>
+  </div>
+
+  <div id="dropzone" class="dropzone reveal reveal--d2" role="button" tabindex="0" aria-label="上传招标文件">
+    <span class="drop-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 16V4m0 0L8 8m4-4 4 4"></path>
+        <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"></path>
+      </svg>
+    </span>
+    <div class="drop-title">拖拽文件到此处，或点击选择</div>
+    <div class="drop-sub">支持 .docx 格式的招标文件</div>
+    <input type="file" id="fileInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+  </div>
+
+  <details class="ai-panel reveal reveal--d3" id="aiPanel">
+    <summary>高级设置（可选）</summary>
+    <p class="ai-hint">本页已内置 AI 服务，直接上传即可解析，无需填写。如需改用自有兼容 OpenAI 的接口，可在此覆盖；填写的 Key 仅本次使用、不保存，标书处理完即删。</p>
+    <label class="ai-field"><span>接口地址</span><input type="text" id="aiBaseUrl" placeholder="留空使用内置服务"></label>
+    <label class="ai-field"><span>API Key</span><input type="password" id="aiApiKey" placeholder="可选，仅本次使用，不保存"></label>
+    <label class="ai-field"><span>模型</span><input type="text" id="aiModel" placeholder="留空使用内置模型"></label>
+  </details>
+
+  <div id="status" class="upload-status" hidden>
+    <div class="status-row">
+      <span class="mvs-spinner mvs-spinner--sm" aria-hidden="true"></span>
+      <span id="statusText">正在解析文档…</span>
+    </div>
+    <div class="skeleton skeleton--text"></div>
+    <div class="skeleton skeleton--text-sm"></div>
+  </div>
+</main>
+
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# 环境与密钥（绝不入库）
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# 调试中间产物（脱敏后评测结果 JSON 保留，供面试官核验）
+testset/*_dump.txt
+
+# 编辑器与系统
+.DS_Store
+.idea/
+.vscode/
+*.swp

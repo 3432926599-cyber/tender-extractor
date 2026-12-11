@@ -1,0 +1,86 @@
+{
+  "T01": {
+    "file": "T01_询比文件.docx",
+    "blocks": 1189,
+    "elapsed": 32.3,
+    "calls": 8,
+    "prompt_tokens": 43387,
+    "completion_tokens": 25630,
+    "cache_hit": 41600,
+    "cache_miss": 1787,
+    "verified": 9,
+    "review": 0
+  },
+  "T02": {
+    "file": "T02_某通信运营商甲公司短信通道询比.docx",
+    "blocks": 453,
+    "elapsed": 32.3,
+    "calls": 8,
+    "prompt_tokens": 37622,
+    "completion_tokens": 21723,
+    "cache_hit": 36092,
+    "cache_miss": 1530,
+    "verified": 8,
+    "review": 0
+  },
+  "T03": {
+    "file": "T03_某通信运营商湖南公司某医疗保障局.docx",
+    "blocks": 95,
+    "elapsed": 74.3,
+    "calls": 2,
+    "prompt_tokens": 8004,
+    "completion_tokens": 20404,
+    "cache_hit": 7552,
+    "cache_miss": 452,
+    "verified": 6,
+    "review": 0
+  },
+  "T04": {
+    "file": "T04_某航空公司5G短信通道.docx",
+    "blocks": 991,
+    "elapsed": 56.7,
+    "calls": 9,
+    "prompt_tokens": 38428,
+    "completion_tokens": 31195,
+    "cache_hit": 36480,
+    "cache_miss": 1948,
+    "verified": 9,
+    "review": 0
+  },
+  "T05": {
+    "file": "T05_某保险机构重庆短信平台.docx",
+    "blocks": 1082,
+    "elapsed": 29.2,
+    "calls": 7,
+    "prompt_tokens": 39267,
+    "completion_tokens": 27784,
+    "cache_hit": 38016,
+    "cache_miss": 1251,
+    "verified": 9,
+    "review": 0
+  },
+  "T06": {
+    "file": "T06_某消费金融机构短信服务.docx",
+    "blocks": 1049,
+    "elapsed": 82.4,
+    "calls": 13,
+    "prompt_tokens": 70465,
+    "completion_tokens": 32768,
+    "cache_hit": 67963,
+    "cache_miss": 2502,
+    "verified": 9,
+    "review": 0
+  },
+  "T07": {
+    "file": "T07_非9XXXX短信框架.docx",
+    "blocks": 1322,
+    "elapsed": 65.6,
+    "calls": 18,
+    "prompt_tokens": 96332,
+    "completion_tokens": 37217,
+    "cache_hit": 92672,
+    "cache_miss": 3660,
+    "verified": 7,
+    "review": 0
+  }
+}

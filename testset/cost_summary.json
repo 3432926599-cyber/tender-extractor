@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "id": "T01",
+      "calls": 8,
+      "prompt_tokens": 43387,
+      "cache_hit": 41600,
+      "cache_miss": 1787,
+      "completion_tokens": 25630,
+      "usd_peak": 0.0315,
+      "usd_offpeak": 0.0158,
+      "cny_peak": 0.226,
+      "elapsed": 32.3
+    },
+    {
+      "id": "T02",
+      "calls": 8,
+      "prompt_tokens": 37622,
+      "cache_hit": 36092,
+      "cache_miss": 1530,
+      "completion_tokens": 21723,
+      "usd_peak": 0.0267,
+      "usd_offpeak": 0.0134,
+      "cny_peak": 0.191,
+      "elapsed": 32.3
+    },
+    {
+      "id": "T03",
+      "calls": 2,
+      "prompt_tokens": 8004,
+      "cache_hit": 7552,
+      "cache_miss": 452,
+      "completion_tokens": 20404,
+      "usd_peak": 0.0247,
+      "usd_offpeak": 0.0123,
+      "cny_peak": 0.176,
+      "elapsed": 74.3
+    },
+    {
+      "id": "T04",
+      "calls": 9,
+      "prompt_tokens": 38428,
+      "cache_hit": 36480,
+      "cache_miss": 1948,
+      "completion_tokens": 31195,
+      "usd_peak": 0.0382,
+      "usd_offpeak": 0.0191,
+      "cny_peak": 0.273,
+      "elapsed": 56.7
+    },
+    {
+      "id": "T05",
+      "calls": 7,
+      "prompt_tokens": 39267,
+      "cache_hit": 38016,
+      "cache_miss": 1251,
+      "completion_tokens": 27784,
+      "usd_peak": 0.0339,
+      "usd_offpeak": 0.017,
+      "cny_peak": 0.243,
+      "elapsed": 29.2
+    },
+    {
+      "id": "T06",
+      "calls": 13,
+      "prompt_tokens": 70465,
+      "cache_hit": 67963,
+      "cache_miss": 2502,
+      "completion_tokens": 32768,
+      "usd_peak": 0.0405,
+      "usd_offpeak": 0.0202,
+      "cny_peak": 0.289,
+      "elapsed": 82.4
+    },
+    {
+      "id": "T07",
+      "calls": 18,
+      "prompt_tokens": 96332,
+      "cache_hit": 92672,
+      "cache_miss": 3660,
+      "completion_tokens": 37217,
+      "usd_peak": 0.0463,
+      "usd_offpeak": 0.0232,
+      "cny_peak": 0.331,
+      "elapsed": 65.6
+    }
+  ],
+  "total_usd_peak": 0.2419,
+  "total_usd_offpeak": 0.121,
+  "avg_cny_peak": 0.247,
+  "fx": 7.15
+}
