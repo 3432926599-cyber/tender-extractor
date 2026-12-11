@@ -5,6 +5,7 @@
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-in-out-emph: cubic-bezier(0.76, 0, 0.24, 1);
   --shadow-card-hover: 0 2px 0 rgba(0, 0, 0, 0.02), 0 4px 16px rgba(0, 0, 0, 0.06);
+  --topbar-h: 64px;
 }
 
 /* ---- 入场动画（IntersectionObserver 触发，一次性） ---- */
@@ -73,7 +74,15 @@
 .page-result { min-height: 100vh; background: var(--mvs-bg-page); }
 .result-stage { max-width: 1440px; margin: 0 auto; padding: var(--mvs-space-xl) var(--mvs-space-3xl) var(--mvs-space-3xl); }
 
-.result-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--mvs-space-lg); margin-bottom: var(--mvs-space-lg); }
+/* 顶栏固定为页眉：滚动到底部仍可复制正文 / 下载批注标书 */
+.result-topbar {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between; gap: var(--mvs-space-lg);
+  min-height: var(--topbar-h); margin: calc(-1 * var(--mvs-space-xl)) calc(-1 * var(--mvs-space-3xl)) var(--mvs-space-lg);
+  padding: 0 var(--mvs-space-3xl);
+  background: var(--mvs-bg-page);
+  border-bottom: 1px solid rgba(15, 15, 15, 0.06);
+}
 .topbar-left { display: flex; align-items: center; gap: var(--mvs-space-md); min-width: 0; }
 .topbar-divider { width: 1px; height: 16px; background: rgba(0, 0, 0, 0.08); }
 .topbar-actions { display: flex; align-items: center; gap: var(--mvs-space-sm); flex-shrink: 0; }
@@ -90,7 +99,7 @@
   transition: transform 150ms var(--ease-out-quart), box-shadow 150ms var(--ease-out-quart), border-color 150ms var(--ease-out-quart);
 }
 .mail-panel:hover, .source-panel:hover { box-shadow: var(--shadow-card-hover); border-color: rgba(15, 15, 15, 0.10); }
-.source-panel { position: sticky; top: var(--mvs-space-lg); max-height: calc(100vh - var(--mvs-space-4xl)); display: flex; flex-direction: column; }
+.source-panel { position: sticky; top: calc(var(--topbar-h) + var(--mvs-space-lg)); max-height: calc(100vh - var(--topbar-h) - var(--mvs-space-4xl)); display: flex; flex-direction: column; }
 
 .panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--mvs-space-md); padding: var(--mvs-space-xl) var(--mvs-space-2xl) var(--mvs-space-lg); border-bottom: 1px solid rgba(0, 0, 0, 0.04); }
 .panel-title { font-size: var(--mvs-fs-body-sm); font-weight: var(--mvs-fw-medium); color: var(--mvs-text-pure-black); line-height: var(--mvs-lh-body-sm); }
@@ -220,6 +229,7 @@
 }
 @media (max-width: 901px) {
   .result-stage { padding: var(--mvs-space-lg); }
+  .result-topbar { margin: calc(-1 * var(--mvs-space-lg)) calc(-1 * var(--mvs-space-lg)) var(--mvs-space-lg); padding: 0 var(--mvs-space-lg); }
   .mail-body { padding: var(--mvs-space-lg); }
   .panel-head, .evaluation { padding-left: var(--mvs-space-lg); padding-right: var(--mvs-space-lg); }
   .file-name { max-width: 160px; }

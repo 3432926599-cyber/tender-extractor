@@ -244,7 +244,8 @@ function initResultPage(data) {
     <h2>四、价格评分规则</h2>
     <p>${F('priceRule')}</p>
     <h2>五、初步评估结论</h2>
-    <p>${data.conclusions.map(c => `<span class="field-manual" contenteditable="true">${esc(c)}</span>`).join('<br>')}</p>
+    <p id="conclusionScore" contenteditable="false"></p>
+    ${data.conclusions.map(c => `<p><span class="field-manual" contenteditable="true">${esc(c)}</span></p>`).join('')}
     <p style="margin-top:16px">以上为目前招标文件的初步评估情况，供领导参考。</p>
   `;
 
@@ -276,10 +277,32 @@ function initResultPage(data) {
     </div>
   `).join('');
 
+  /* 初步评分结论：由客观评分项勾选结果动态生成，未满足项逐条列出扣分 */
+  const renderConclusion = () => {
+    const el = $('#conclusionScore');
+    if (!el) return;
+    const items = data.objectiveItems;
+    const fails = items.filter(i => i.state === 'fail');
+    const decided = items.filter(i => i.state === 'pass' || i.state === 'fail');
+    const total = items.length;
+    const sum = fails.reduce((s, i) => s + i.score, 0);
+    if (fails.length) {
+      const detail = fails.map(i => `${i.name} 扣${i.score}分`).join('、');
+      el.textContent = `客观评分项共 ${total} 项，其中 ${fails.length} 项未满足、预计扣 ${sum} 分（明细：${detail}）。`;
+    } else if (!decided.length) {
+      el.textContent = '请逐项确认下方客观评分项，以生成初步评分结论。';
+    } else if (decided.length < total) {
+      el.textContent = `已确认的客观评分项均满足，仍有 ${total - decided.length} 项待确认，暂未发现客观扣分风险。`;
+    } else {
+      el.textContent = `客观评分项共 ${total} 项均已满足，预计无客观扣分风险。`;
+    }
+  };
+
   const recalc = () => {
     const total = data.objectiveItems.reduce((sum, i) => sum + (i.state === 'fail' ? i.score : 0), 0);
     $('#evalScore').textContent = total;
     $('#inlineScore').textContent = total;
+    renderConclusion();
   };
   recalc();
 

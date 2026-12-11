@@ -16,7 +16,6 @@ from commenter import build_annotated_docx
 app = FastAPI(title="标书信息提取")
 HERE = Path(__file__).resolve().parent
 CONCLUSIONS = [
-    "排除主观评分因素，预计我方扣X分，主要来自客观评分项，具体以勾选结果为准。",
     "技术部分主观评分占比较高，后续还需结合技术方案、平台能力及相关证明材料进一步评估，以明确我方整体竞争力。",
 ]
 
